@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![ComfyUI](https://img.shields.io/badge/ComfyUI-custom%20node-orange)
 
-<p align="center">
+<p>
   <img src="assets/uni_timer.gif" alt="Universal Timer Interaction Demo" width="420"><br>
   <sub>*Switch modes to view COMPUTE, TOTAL, or ETA. Click COMPUTE to pause/resume, double-click to reset the clocks, click swatches to change colors.*</sub>
 </p>
