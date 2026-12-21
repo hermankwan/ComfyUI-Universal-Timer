@@ -5,7 +5,7 @@
 ![ComfyUI](https://img.shields.io/badge/ComfyUI-custom%20node-orange)
 
 <p align="center">
-  <img src="assets/uni_timer.gif" alt="Universal Timer Interaction Demo"><br>
+  <img src="assets/uni_timer.gif" alt="Universal Timer Interaction Demo" width="420"><br>
   <sub>*Switch modes to view COMPUTE, TOTAL, or ETA. Click COMPUTE to pause/resume, double-click to reset the clocks, click swatches to change colors.*</sub>
 </p>
 
@@ -37,10 +37,10 @@ An example workflow ships in `example_workflows/universal_timer_example.json` â€
 
 | Zone | Interaction |
 |---|---|
-| Mode tabs `ETA \| COMPUTE \| TOTAL` | Click to switch. |
+| Mode tabs (ETA / COMPUTE / TOTAL) | Click to switch. |
 | LED digits | **Single-click** in COMPUTE pauses/resumes COMPUTE (other modes flash). **Double-click** resets **all three clocks together** (not per tab): while work is running or queued it restarts timing from zero immediately and the count keeps going; when stopped/completed/interrupted it clears clocks and count and stays at zero. |
 | Color swatches | Click to change LED color; saved with the workflow. |
-| Counter `[ x / N ]` | Display only. Gray idle `[ 0 / N ]`, blue running, green completed, yellow interrupted, red error. |
+| Counter `[x/N]` | Display only. Gray idle `[0/N]`, blue running, green completed, yellow interrupted, red error. |
 
 After a running reset, ETA discards the in-flight partial item as a sample and shows `--:--:--` until the next item completes in full.
 
