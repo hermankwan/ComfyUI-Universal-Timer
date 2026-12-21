@@ -1,13 +1,11 @@
-"""
-ComfyUI-Universal-Timer
-A universal execution timer for ComfyUI workflows that provides real-time duration tracking with dynamic unit mapping for any generation pipeline.
+# © 2026 Herman Kwan | Released under the MIT License
+# __init__.py
+# Registers the Universal Timer node and its web directory.
+# @layer backend
+# @version v0.3.0.20261219.1 | @date 2026-12-19 | Stage 1 version aligned at 0.3.0
+# Copyright (c) 2026 Herman Kwan. Licensed under the MIT License.
 
-Version: 0.2.3
-Copyright (c) 2026 Herman Kwan
-Licensed under the MIT License. See LICENSE file for details.
-"""
-
-__version__ = "0.2.3"
+__version__ = "0.3.0"
 
 from .universal_timer import UniversalTimer
 

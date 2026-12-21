@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+.git/
+.github/
+.ruff_cache/
+tests/
+tmp/
+eslint.config.mjs

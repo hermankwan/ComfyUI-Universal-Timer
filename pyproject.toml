@@ -1,9 +1,9 @@
 [project]
 name = "comfyui-universal-timer"
 description = "A universal ComfyUI timer with real-time duration tracking and dynamic unit mapping for any generation pipeline."
-version = "0.2.3"
+version = "0.3.0"
 license = {file = "LICENSE"}
-dependencies = ["aiohttp"]
+dependencies = []
 
 [project.urls]
 Repository = "https://github.com/hermankwan/ComfyUI-Universal-Timer"
@@ -13,3 +13,14 @@ Repository = "https://github.com/hermankwan/ComfyUI-Universal-Timer"
 PublisherId = "hermankwan"
 DisplayName = "ComfyUI-Universal-Timer"
 Icon = "https://avatars.githubusercontent.com/u/138355060?s=64&v=4"
+# Every runtime file must ship; tests stay local and never package.
+includes = [
+    "__init__.py",
+    "universal_timer.py",
+    "web",
+    "assets",
+    "README.md",
+    "CHANGELOG.md",
+    "example_workflows",
+    "LICENSE",
+]
