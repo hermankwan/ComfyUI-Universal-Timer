@@ -2,7 +2,7 @@
 // web/js/timer_logic.js
 // Controller layer: session registry per node UID, prompt events claimed globally.
 // @layer controller
-// @version v0.3.0.20261220.6 | @date 2026-12-20 | Queue-empty check settles graceful-stop rounds as interrupt
+// @version v0.3.1.20261223.1 | @date 2026-12-23 | Graceful-stop settlement starts a fresh round on next submission
 
 import { app } from "/scripts/app.js";
 import { api } from "/scripts/api.js";
@@ -315,8 +315,8 @@ async function checkDeadlock(entry, now) {
 }
 
 // Graceful Stop submits nothing more, so a partial round with nothing in
-// flight settles INTERRUPT once the host queue is provably empty; a later
-// submission resumes the same round, so a long dispatch gap is harmless.
+// flight settles INTERRUPT once the host queue is provably empty; the next
+// submission then starts a fresh round, like a hard interrupt.
 let lastQueueCheckAt = 0;
 async function checkIdleInterrupt(now) {
   const candidates = [...registry.entries.values()].filter((entry) => {

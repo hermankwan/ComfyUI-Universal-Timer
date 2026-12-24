@@ -2,7 +2,7 @@
 // web/js/core/timer_state.js
 // Pure per-instance Universal Timer state: three clocks, prompt counting, ETA.
 // @layer core
-// @version v0.3.0.20261220.7 | @date 2026-12-20 | ETA recompute keeps the in-frame countdown
+// @version v0.3.1.20261223.1 | @date 2026-12-23 | Graceful-stop settlement starts a fresh round on next submission
 
 const MAX_DISPLAY_MS = (99 * 3600 + 99 * 60 + 99) * 1000;
 
@@ -80,7 +80,6 @@ export class UniversalTimerState {
     this.finishedPromptIds = new Set();
     this.lastEventAt = 0;
     this.epochAt = 0;
-    this.idleInterrupt = false;
     this.autoSingle = false;
     this._syncTotal();
   }
@@ -318,16 +317,6 @@ export class UniversalTimerState {
 
   // A finished round rolls over: the next claimed prompt starts a fresh round.
   _beginRoundIfNeeded(now, submittedAt = 0) {
-    // An interrupted partial round resumes in place: the next submission
-    // is the checkpoint-resume frame, not a fresh round, so the count
-    // continues from the completed items. The interrupt gap is excluded
-    // because _settle froze TOTAL into totalBaseMs.
-    if (this.status === "INTERRUPT" && this.idleInterrupt
-        && this.completed > 0 && this.completed < this.total) {
-      this.status = "RUNNING";
-      if (this.totalStartedAt == null) this.totalStartedAt = now;
-      return;
-    }
     if (this._roundFinished()) {
       const leftover = this.submittedPromptIds;
       const finished = this.finishedPromptIds;
@@ -361,15 +350,14 @@ export class UniversalTimerState {
   // no terminal event ever arrives for the items that never ran. When the
   // host queue is provably empty and nothing is in flight, settle as
   // INTERRUPT at the completed count instead of showing the next item
-  // ([ 5 / 5 ] for a fifth prompt that was never submitted). A later
-  // submission resumes the same round, so a long dispatch gap is harmless.
+  // ([ 5 / 5 ] for a fifth prompt that was never submitted). Like a hard
+  // interrupt, the next submission then starts a fresh round.
   settleIdleInterrupt(now = Date.now()) {
     if (this.status !== "RUNNING") return false;
     if (this.activePromptIds.size > 0 || this.submittedPromptIds.size > 0) return false;
     if (this.total <= 0 || this.completed <= 0 || this.completed >= this.total) return false;
     if (now - this.lastEventAt < 2000) return false;
     this._settle("INTERRUPT", now);
-    this.idleInterrupt = true;
     this.lastEventAt = now;
     return true;
   }
@@ -574,7 +562,6 @@ export class UniversalTimerState {
       activePromptIds: [...this.activePromptIds],
       finishedPromptIds: [...this.finishedPromptIds],
       lastEventAt: this.lastEventAt,
-      idleInterrupt: this.idleInterrupt,
       epochAt: this.epochAt,
     };
   }
@@ -620,7 +607,6 @@ export class UniversalTimerState {
       (Array.isArray(data.finishedPromptIds) ? data.finishedPromptIds : []).map(String),
     );
     state.lastEventAt = num(data.lastEventAt);
-    state.idleInterrupt = Boolean(data.idleInterrupt);
     state.epochAt = num(data.epochAt);
     state._syncTotal();
     return state;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+### Fixed
+- A graceful stop that settles with the queue empty now behaves like a hard interrupt: the next prompt starts a fresh round in count and clocks instead of continuing the interrupted round.
+
 ## 0.3.0
 
 ### Added
